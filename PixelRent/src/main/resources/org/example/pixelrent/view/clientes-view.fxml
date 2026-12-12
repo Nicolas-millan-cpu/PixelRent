@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.AnchorPane?>
+<AnchorPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="org.example.pixelrent.controller.ClientesController"
+            prefWidth="850.0" prefHeight="620.0" style="-fx-background-color: #F1F5F9;">
+    <children>
+        <AnchorPane layoutX="0.0" layoutY="0.0" prefWidth="850.0" prefHeight="65.0"
+                    style="-fx-background-color: #121826;">
+            <children>
+                <Label layoutX="22.0" layoutY="9.0" text="GESTIÓN DE CLIENTES"
+                       style="-fx-text-fill: white; -fx-font-size: 21px; -fx-font-weight: bold;"/>
+                <Label layoutX="23.0" layoutY="39.0" text="REGISTRO Y ADMINISTRACIÓN DE CLIENTES PIXELRENT"
+                       style="-fx-text-fill: #A5B4FC; -fx-font-size: 9px; -fx-font-weight: bold;"/>
+            </children>
+        </AnchorPane>
+
+        <AnchorPane layoutX="20.0" layoutY="85.0" prefWidth="245.0" prefHeight="515.0"
+                    style="-fx-background-color: white; -fx-background-radius: 8; -fx-border-color: #D8E1EE; -fx-border-radius: 8;">
+            <children>
+                <Label layoutX="14.0" layoutY="14.0" text="DATOS DEL CLIENTE"
+                       style="-fx-text-fill: #172033; -fx-font-size: 14px; -fx-font-weight: bold;"/>
+                <Label layoutX="14.0" layoutY="55.0" text="RUT (sin puntos y con guion)" style="-fx-font-size: 10px;"/>
+                <TextField fx:id="txtRut" layoutX="14.0" layoutY="72.0" prefWidth="217.0" prefHeight="30.0"
+                           promptText="12345678-9" style="-fx-font-size: 11px;"/>
+                <Label layoutX="14.0" layoutY="116.0" text="Nombre completo" style="-fx-font-size: 10px;"/>
+                <TextField fx:id="txtNombre" layoutX="14.0" layoutY="133.0" prefWidth="217.0" prefHeight="30.0"
+                           promptText="Nombre y apellidos" style="-fx-font-size: 11px;"/>
+                <Label layoutX="14.0" layoutY="177.0" text="Teléfono (9 dígitos)" style="-fx-font-size: 10px;"/>
+                <TextField fx:id="txtTelefono" layoutX="14.0" layoutY="194.0" prefWidth="217.0" prefHeight="30.0"
+                           promptText="912345678" style="-fx-font-size: 11px;"/>
+                <Button layoutX="14.0" layoutY="248.0" prefWidth="217.0" prefHeight="32.0"
+                        text="REGISTRAR" onAction="#agregar"
+                        style="-fx-background-color: #16A34A; -fx-text-fill: white; -fx-font-size: 10px; -fx-font-weight: bold; -fx-background-radius: 5;"/>
+                <Button layoutX="14.0" layoutY="290.0" prefWidth="217.0" prefHeight="32.0"
+                        text="ACTUALIZAR" onAction="#modificar"
+                        style="-fx-background-color: #2563EB; -fx-text-fill: white; -fx-font-size: 10px; -fx-font-weight: bold; -fx-background-radius: 5;"/>
+                <Button layoutX="14.0" layoutY="332.0" prefWidth="217.0" prefHeight="32.0"
+                        text="ELIMINAR" onAction="#eliminar"
+                        style="-fx-background-color: #DC2626; -fx-text-fill: white; -fx-font-size: 10px; -fx-font-weight: bold; -fx-background-radius: 5;"/>
+                <Button layoutX="14.0" layoutY="374.0" prefWidth="217.0" prefHeight="32.0"
+                        text="LIMPIAR" onAction="#limpiar"
+                        style="-fx-background-color: #475569; -fx-text-fill: white; -fx-font-size: 10px; -fx-font-weight: bold; -fx-background-radius: 5;"/>
+                <Button layoutX="14.0" layoutY="430.0" prefWidth="217.0" prefHeight="34.0"
+                        text="USAR CLIENTE SELECCIONADO" onAction="#elegirCliente"
+                        style="-fx-background-color: #6C3CE9; -fx-text-fill: white; -fx-font-size: 9px; -fx-font-weight: bold; -fx-background-radius: 5;"/>
+                <Button layoutX="14.0" layoutY="474.0" prefWidth="217.0" prefHeight="30.0"
+                        text="CERRAR" onAction="#cerrar"
+                        style="-fx-background-color: #E2E8F0; -fx-text-fill: #334155; -fx-font-size: 10px; -fx-font-weight: bold; -fx-background-radius: 5;"/>
+            </children>
+        </AnchorPane>
+
+        <AnchorPane layoutX="280.0" layoutY="85.0" prefWidth="550.0" prefHeight="515.0"
+                    style="-fx-background-color: white; -fx-background-radius: 8; -fx-border-color: #D8E1EE; -fx-border-radius: 8;">
+            <children>
+                <Label layoutX="14.0" layoutY="14.0" text="CLIENTES REGISTRADOS"
+                       style="-fx-text-fill: #172033; -fx-font-size: 14px; -fx-font-weight: bold;"/>
+                <TextField fx:id="txtBuscar" layoutX="14.0" layoutY="52.0" prefWidth="522.0" prefHeight="30.0"
+                           promptText="Buscar por RUT o nombre..." style="-fx-font-size: 11px;"/>
+                <TableView fx:id="tablaClientes" layoutX="14.0" layoutY="94.0" prefWidth="522.0" prefHeight="370.0">
+                    <columns>
+                        <TableColumn fx:id="colRut" text="RUT" prefWidth="130.0"/>
+                        <TableColumn fx:id="colNombre" text="Nombre completo" prefWidth="260.0"/>
+                        <TableColumn fx:id="colTelefono" text="Teléfono" prefWidth="132.0"/>
+                    </columns>
+                </TableView>
+                <Label layoutX="14.0" layoutY="477.0" text="Selecciona una fila y pulsa USAR CLIENTE SELECCIONADO."
+                       style="-fx-text-fill: #64748B; -fx-font-size: 9px;"/>
+            </children>
+        </AnchorPane>
+    </children>
+</AnchorPane>

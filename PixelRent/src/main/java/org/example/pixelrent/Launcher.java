@@ -1,0 +1,9 @@
+package org.example.pixelrent;
+
+import javafx.application.Application;
+
+public class Launcher {
+    public static void main(String[] args) {
+        Application.launch(PixelRentApplication.class, args);
+    }
+}

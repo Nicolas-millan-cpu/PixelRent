@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.AnchorPane?>
+<AnchorPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="org.example.pixelrent.controller.MainController"
+            prefWidth="1080.0" prefHeight="740.0"
+            style="-fx-background-color: #F1F5F9;">
+    <children>
+        <!-- ENCABEZADO -->
+        <AnchorPane layoutX="0.0" layoutY="0.0" prefWidth="1080.0" prefHeight="66.0"
+                    style="-fx-background-color: #121826;">
+            <children>
+                <Label layoutX="22.0" layoutY="9.0" text="PIXELRENT"
+                       style="-fx-text-fill: white; -fx-font-size: 23px; -fx-font-weight: bold;"/>
+                <Label layoutX="23.0" layoutY="39.0" text="ADMINISTRACIÓN DE CONSOLAS Y VIDEOJUEGOS"
+                       style="-fx-text-fill: #A5B4FC; -fx-font-size: 9px; -fx-font-weight: bold;"/>
+                <Button layoutX="900.0" layoutY="17.0" prefWidth="158.0" prefHeight="32.0"
+                        text="GESTIÓN DE CLIENTES" onAction="#abrirClientes"
+                        style="-fx-background-color: #334155; -fx-text-fill: white; -fx-font-size: 10px; -fx-font-weight: bold; -fx-background-radius: 6;"/>
+            </children>
+        </AnchorPane>
+
+        <!-- INDICADORES I4 -->
+        <AnchorPane layoutX="20.0" layoutY="78.0" prefWidth="510.0" prefHeight="62.0"
+                    style="-fx-background-color: white; -fx-background-radius: 8; -fx-border-color: #D8E1EE; -fx-border-radius: 8;">
+            <children>
+                <Label layoutX="16.0" layoutY="9.0" text="ARRIENDOS REGISTRADOS"
+                       style="-fx-text-fill: #64748B; -fx-font-size: 10px; -fx-font-weight: bold;"/>
+                <Label fx:id="lblTotalArriendos" layoutX="16.0" layoutY="26.0" text="0"
+                       style="-fx-text-fill: #121826; -fx-font-size: 22px; -fx-font-weight: bold;"/>
+            </children>
+        </AnchorPane>
+        <AnchorPane layoutX="550.0" layoutY="78.0" prefWidth="510.0" prefHeight="62.0"
+                    style="-fx-background-color: white; -fx-background-radius: 8; -fx-border-color: #D8E1EE; -fx-border-radius: 8;">
+            <children>
+                <Label layoutX="16.0" layoutY="9.0" text="COSTO TOTAL DE ARRIENDOS (SIN DEPÓSITOS)"
+                       style="-fx-text-fill: #64748B; -fx-font-size: 10px; -fx-font-weight: bold;"/>
+                <Label fx:id="lblTotalCostos" layoutX="16.0" layoutY="26.0" text="CLP 0"
+                       style="-fx-text-fill: #6C3CE9; -fx-font-size: 22px; -fx-font-weight: bold;"/>
+            </children>
+        </AnchorPane>
+
+        <!-- FORMULARIO DE ARRIENDOS -->
+        <AnchorPane layoutX="20.0" layoutY="154.0" prefWidth="335.0" prefHeight="570.0"
+                    style="-fx-background-color: white; -fx-background-radius: 8; -fx-border-color: #D8E1EE; -fx-border-radius: 8;">
+            <children>
+                <Label layoutX="14.0" layoutY="10.0" text="GESTIÓN DE ARRIENDOS"
+                       style="-fx-text-fill: #172033; -fx-font-size: 14px; -fx-font-weight: bold;"/>
+
+                <Label layoutX="14.0" layoutY="42.0" text="Código (AR-0000)"
+                       style="-fx-text-fill: #475569; -fx-font-size: 10px; -fx-font-weight: bold;"/>
+                <TextField fx:id="txtCodigo" layoutX="14.0" layoutY="59.0" prefWidth="146.0" prefHeight="30.0"
+                           promptText="AR-0001" style="-fx-font-size: 11px;"/>
+                <Label layoutX="174.0" layoutY="42.0" text="Días (1 a 14)"
+                       style="-fx-text-fill: #475569; -fx-font-size: 10px; -fx-font-weight: bold;"/>
+                <TextField fx:id="txtDias" layoutX="174.0" layoutY="59.0" prefWidth="146.0" prefHeight="30.0"
+                           promptText="Ingrese días" style="-fx-font-size: 11px;"/>
+
+                <Label layoutX="14.0" layoutY="98.0" text="Tipo de arriendo"
+                       style="-fx-text-fill: #475569; -fx-font-size: 10px; -fx-font-weight: bold;"/>
+                <ComboBox fx:id="cmbTipo" layoutX="14.0" layoutY="115.0" prefWidth="146.0" prefHeight="30.0"
+                          style="-fx-font-size: 11px;"/>
+                <Label layoutX="174.0" layoutY="98.0" text="Estado (al editar)"
+                       style="-fx-text-fill: #475569; -fx-font-size: 10px; -fx-font-weight: bold;"/>
+                <ComboBox fx:id="cmbEstado" layoutX="174.0" layoutY="115.0" prefWidth="146.0" prefHeight="30.0"
+                          style="-fx-font-size: 11px;"/>
+
+                <Label layoutX="14.0" layoutY="153.0" text="Cliente asociado"
+                       style="-fx-text-fill: #475569; -fx-font-size: 10px; -fx-font-weight: bold;"/>
+                <Label fx:id="lblCliente" layoutX="14.0" layoutY="170.0" prefWidth="230.0" prefHeight="36.0"
+                       text="Ningún cliente seleccionado" wrapText="true"
+                       style="-fx-text-fill: #64748B; -fx-font-size: 10px; -fx-background-color: #F1F5F9; -fx-padding: 6; -fx-background-radius: 5;"/>
+                <Button layoutX="252.0" layoutY="170.0" prefWidth="68.0" prefHeight="36.0"
+                        text="ELEGIR" onAction="#seleccionarCliente"
+                        style="-fx-background-color: #2563EB; -fx-text-fill: white; -fx-font-size: 10px; -fx-font-weight: bold; -fx-background-radius: 5;"/>
+
+                <Label layoutX="14.0" layoutY="218.0" text="DATOS DE CONSOLA"
+                       style="-fx-text-fill: #6C3CE9; -fx-font-size: 10px; -fx-font-weight: bold;"/>
+                <Label layoutX="14.0" layoutY="241.0" text="Modelo" style="-fx-font-size: 10px;"/>
+                <ComboBox fx:id="cmbModelo" layoutX="14.0" layoutY="258.0" prefWidth="146.0" prefHeight="30.0"
+                          style="-fx-font-size: 11px;"/>
+                <Label layoutX="174.0" layoutY="241.0" text="Cantidad de controles" style="-fx-font-size: 10px;"/>
+                <ComboBox fx:id="cmbControles" layoutX="174.0" layoutY="258.0" prefWidth="146.0" prefHeight="30.0"
+                          style="-fx-font-size: 11px;"/>
+
+                <Label layoutX="14.0" layoutY="301.0" text="DATOS DE JUEGO"
+                       style="-fx-text-fill: #6C3CE9; -fx-font-size: 10px; -fx-font-weight: bold;"/>
+                <Label layoutX="14.0" layoutY="324.0" text="Título (máximo 50 caracteres)" style="-fx-font-size: 10px;"/>
+                <TextField fx:id="txtTitulo" layoutX="14.0" layoutY="341.0" prefWidth="185.0" prefHeight="30.0"
+                           promptText="Videojuego" style="-fx-font-size: 11px;"/>
+                <Label layoutX="208.0" layoutY="324.0" text="Categoría" style="-fx-font-size: 10px;"/>
+                <ComboBox fx:id="cmbCategoria" layoutX="208.0" layoutY="341.0" prefWidth="112.0" prefHeight="30.0"
+                          style="-fx-font-size: 10px;"/>
+
+                <Label layoutX="14.0" layoutY="390.0" text="COSTO FINAL"
+                       style="-fx-text-fill: #64748B; -fx-font-size: 9px; -fx-font-weight: bold;"/>
+                <Label fx:id="lblCosto" layoutX="14.0" layoutY="407.0" text="CLP 0"
+                       style="-fx-text-fill: #16A34A; -fx-font-size: 15px; -fx-font-weight: bold;"/>
+                <Label layoutX="174.0" layoutY="390.0" text="DEPÓSITO CONSOLA"
+                       style="-fx-text-fill: #64748B; -fx-font-size: 9px; -fx-font-weight: bold;"/>
+                <Label fx:id="lblDeposito" layoutX="174.0" layoutY="407.0" text="CLP 0"
+                       style="-fx-text-fill: #2563EB; -fx-font-size: 15px; -fx-font-weight: bold;"/>
+
+                <Button layoutX="14.0" layoutY="450.0" prefWidth="306.0" prefHeight="34.0"
+                        text="REGISTRAR ARRIENDO" onAction="#registrar"
+                        style="-fx-background-color: #16A34A; -fx-text-fill: white; -fx-font-size: 10px; -fx-font-weight: bold; -fx-background-radius: 5;"/>
+                <Button layoutX="14.0" layoutY="493.0" prefWidth="148.0" prefHeight="34.0"
+                        text="ACTUALIZAR" onAction="#modificar"
+                        style="-fx-background-color: #2563EB; -fx-text-fill: white; -fx-font-size: 10px; -fx-font-weight: bold; -fx-background-radius: 5;"/>
+                <Button layoutX="172.0" layoutY="493.0" prefWidth="148.0" prefHeight="34.0"
+                        text="ELIMINAR" onAction="#eliminar"
+                        style="-fx-background-color: #DC2626; -fx-text-fill: white; -fx-font-size: 10px; -fx-font-weight: bold; -fx-background-radius: 5;"/>
+                <Button layoutX="14.0" layoutY="536.0" prefWidth="306.0" prefHeight="30.0"
+                        text="LIMPIAR FORMULARIO" onAction="#limpiar"
+                        style="-fx-background-color: #475569; -fx-text-fill: white; -fx-font-size: 10px; -fx-font-weight: bold; -fx-background-radius: 5;"/>
+            </children>
+        </AnchorPane>
+
+        <!-- TABLA DE ARRIENDOS -->
+        <AnchorPane layoutX="370.0" layoutY="154.0" prefWidth="690.0" prefHeight="570.0"
+                    style="-fx-background-color: white; -fx-background-radius: 8; -fx-border-color: #D8E1EE; -fx-border-radius: 8;">
+            <children>
+                <Label layoutX="14.0" layoutY="12.0" text="ARRIENDOS REGISTRADOS"
+                       style="-fx-text-fill: #172033; -fx-font-size: 14px; -fx-font-weight: bold;"/>
+                <Button layoutX="555.0" layoutY="8.0" prefWidth="120.0" prefHeight="30.0"
+                        text="ACTUALIZAR LISTA" onAction="#cargarArriendos"
+                        style="-fx-background-color: #E0E7FF; -fx-text-fill: #3730A3; -fx-font-size: 9px; -fx-font-weight: bold; -fx-background-radius: 5;"/>
+                <TextField fx:id="txtBuscar" layoutX="14.0" layoutY="48.0" prefWidth="662.0" prefHeight="30.0"
+                           promptText="Buscar por código, cliente, tipo o estado..." style="-fx-font-size: 11px;"/>
+                <TableView fx:id="tablaArriendos" layoutX="14.0" layoutY="90.0" prefWidth="662.0" prefHeight="410.0">
+                    <columns>
+                        <TableColumn fx:id="colCodigo" text="Código" prefWidth="82.0"/>
+                        <TableColumn fx:id="colTipo" text="Tipo" prefWidth="68.0"/>
+                        <TableColumn fx:id="colCliente" text="Cliente" prefWidth="160.0"/>
+                        <TableColumn fx:id="colDias" text="Días" prefWidth="48.0"/>
+                        <TableColumn fx:id="colEstado" text="Estado" prefWidth="82.0"/>
+                        <TableColumn fx:id="colDescuento" text="Descuento" prefWidth="100.0"/>
+                        <TableColumn fx:id="colCosto" text="Total" prefWidth="122.0"/>
+                    </columns>
+                </TableView>
+                <Label layoutX="14.0" layoutY="511.0" text="Selecciona una fila para editar. El código queda bloqueado al modificar."
+                       style="-fx-text-fill: #64748B; -fx-font-size: 9px;"/>
+            </children>
+        </AnchorPane>
+
+        <Label layoutX="790.0" layoutY="726.0" text="PixelRent • Gestión local de arriendos • JavaFX 21"
+               style="-fx-text-fill: #64748B; -fx-font-size: 9px;"/>
+    </children>
+</AnchorPane>
